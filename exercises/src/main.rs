@@ -1,13 +1,53 @@
 
 fn main() {
     //exercise1();
-    //exercises2();
+    //exercise2();
     //exercise3();
     //exercise4();
     //exercise5();
-    exercise6();
+    //exercise6();
+    //exercise7();
+    //exercise8();
+    exercise9();
 }
 
+
+fn exercise9(){
+    let mut input = String::new();
+    println!("Digite um número inteiro:");
+    std::io::stdin().read_line(&mut input).unwrap();
+
+    let number: i32 = input.trim().parse().expect("Digite um número inteiro válido");
+
+    match number {
+        0 => println!("Is Sunday"),
+        1 => println!("Is Monday"),
+        2 => println!("Is Tuesday"),
+        3 => println!("Is Wednesday"),
+        4 => println!("Is Thursday"),
+        5 => println!("Is Friday"),
+        6 => println!("Is Saturday"),
+        _ => println!("Invalid day of the week"),
+    }
+
+}
+
+
+fn exercise8(){
+    let mut input = String::new();
+    println!("Digite um número inteiro:");
+    std::io::stdin().read_line(&mut input).unwrap();
+
+    let number: i32 = input.trim().parse().expect("Digite um número inteiro válido");
+
+    if number < 0 {
+        println!("The number {} is negative", number);
+    } else if number > 0 {
+        println!("The number {} is positive", number);
+    } else {
+        println!("The number is zero");
+    }
+}
 
 
 fn exercise1() {
@@ -23,7 +63,7 @@ fn exercise1() {
     println!("The value of z is: {}", z);
 }
 
-fn exercises2(){
+fn exercise2(){
     let mut value_terminal = String::new();
     println!("Digite um valor:");
 
@@ -108,4 +148,24 @@ fn exercise6(){
 
     println!("{} and the multiple of it is {}", number, number * 2.0);
     println!("{} and the half of it is {}", number, number / 2.0);
+}
+
+fn exercise7() {
+    let mut input: String = String::new();
+
+    println!("Digite um número inteiro:");
+    std::io::stdin().read_line(&mut input).expect("Failed to read line");
+    let number: i32 = input.trim().parse().unwrap();
+
+    if number >=0 && number <= 9 {
+        print!("You are a children");
+    }else if number > 9 && number <=17 {
+        print!("You are a teenager");
+    }else if number > 17 && number <= 59 {
+        print!("You are an adult");
+    }else if number > 59 {
+        print!("You are an elderly");
+    }else {
+        print!("Invalid age");
+    }
 }

@@ -1,3 +1,5 @@
+use core::num;
+
 
 fn main() {
     //exercise1();
@@ -8,7 +10,80 @@ fn main() {
     //exercise6();
     //exercise7();
     //exercise8();
-    exercise9();
+    //exercise9();
+    //exercise10();
+    //exercise11();
+    //exercise12();
+    exercise13();
+}
+
+fn exercise13(){
+    let mut input1: String = String::new();
+    let mut input2: String = String::new();
+
+    println!("Digite um número inteiro:");
+    std::io::stdin().read_line(&mut input1).expect("Failed to read line");
+   
+    println!("Digite um número inteiro:");
+    std::io::stdin().read_line(&mut input2).expect("Failed to read line");
+    let number1: i32 = input1.trim().parse().expect("Digite um número inteiro válido");
+    let number2: i32 = input2.trim().parse().expect("Digite um número inteiro válido");
+
+    println!("The bigger number between {} and {} is: {}", number1, number2, what_is_bigger(number1, number2));
+
+    fn what_is_bigger(a: i32, b: i32) -> i32 {
+        if a > b {
+            a
+        } else {
+            b
+        }
+    }
+
+}
+
+fn exercise12(){
+
+    let mut input = String::new();
+
+        loop {
+            input.clear();
+            println!("Digite um número inteiro:");
+            std::io::stdin().read_line(&mut input).expect("Failed to read line");
+            let number: i32 = input.trim().parse().unwrap();
+
+            if number == 5 {
+                println!("You guessed the number!");
+                break;
+            }
+        }
+
+  
+}
+
+
+fn exercise11(){
+    let mut input = String::new();
+    println!("Digite um número inteiro:");
+    std::io::stdin().read_line(&mut input).expect("Failed to read line");
+    let number: i32 = input.trim().parse().unwrap();
+
+    for i in 1..=10 {
+        println!("{} x {} = {}", number, i, number * i);
+    }
+}
+
+
+fn exercise10(){
+    let mut input = String::new();
+
+    println!("Digite um número inteiro:");
+    std::io::stdin().read_line(&mut input).expect("Failed to read line");
+    let mut number: i32 = input.trim().parse().unwrap();
+
+    while number >= 0 {
+        println!("{}", number);
+        number -= 1;
+    }
 }
 
 
